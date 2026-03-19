@@ -2,7 +2,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { type RootState } from './store/index'; 
 import { addMission , deleteMission} from './store/missionSlice';
-import { increment } from './store/counterSlice';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { useState } from 'react'; 
@@ -20,9 +19,7 @@ function App() {
   const dispatch = useDispatch();
   
   const missions = useSelector((state: RootState) => state.missions);
-  const count = useSelector((state: RootState) => state.counter.value);
 
-  // 2. הגדרת React Hook Form
   const { register, handleSubmit, reset, formState: { errors } } = useForm<IFormInput>();
   const [darkMode, setDarkMode] = useState(false); // מצב התחלתי - בהיר
 
@@ -93,16 +90,6 @@ function App() {
                   Delete
                 </Button>
               }
-              secondaryAction={ // זו דרך של MUI להוסיף כפתור בצד ימין של השורה
-                <Button 
-                  variant="outlined" 
-                  color="error" 
-                  size="small"
-                  onClick={() => dispatch(deleteMission(m.id))}
-                >
-                  Delete
-                </Button>
-              }
             >
               <ListItemText 
                 primary={m.title} 
@@ -113,12 +100,6 @@ function App() {
           </Box>
         ))}
       </List>
-    </Paper>
-
-    <Paper sx={{ p: 2, textAlign: 'center' }}>
-      <Button variant="contained" color="secondary" onClick={() => dispatch(increment())}>
-        Count is {count}
-      </Button>
     </Paper>
 
     </Box>
